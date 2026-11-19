@@ -134,17 +134,17 @@ def part1(data):
 
     total = 0
     for i, s in enumerate(shapes):
-        size = s[0] * s[1]
+        width, height = s[0] - 6, s[1] - 6
+        size = width * height
         t = sum([count[i] * v for i, v in enumerate(s[2:])])
         if t > size:
             continue
         total += 1
 
-    #     width, height = s[0], s[1]
-    #     board = [[False] * width for _ in range(height)]
-    #     if fit_presents(board, list(s[2:]), presents):
-    #         print(i, "True")
-    #         total += 1
+        # board = [[False] * (width) for _ in range(height)]
+        # if fit_presents(board, list(s[2:]), presents):
+        #     print(i, "True")
+        #     total += 1
     return total
 
 
